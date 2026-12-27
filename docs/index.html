@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="See why the highest-scoring manual can be the wrong one. Run a multilingual retrieval experiment on two fictional inspection cameras.">
+  <title>ManualTrace · Camera manual retrieval</title>
+  <link rel="icon" type="image/svg+xml" href="./mark.svg">
+  <link rel="stylesheet" href="./style.css">
+  <script type="module" src="./app.js"></script>
+</head>
+<body>
+  <svg xmlns="http://www.w3.org/2000/svg" class="icons" aria-hidden="true">
+    <symbol id="search" viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 5 5"/></symbol>
+    <symbol id="trace" viewBox="0 0 24 24"><path d="M3 5h18M3 12h11M3 19h6"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="up" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="book" viewBox="0 0 24 24"><path d="M12 6Q6 3 2 5v14q4-2 10 1 6-3 10-1V5q-4-2-10 1v14"/></symbol>
+    <symbol id="tick" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="m8 12 3 3 5-6"/></symbol>
+    <symbol id="pause" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M10 9v6m4-6v6"/></symbol>
+    <symbol id="chart" viewBox="0 0 24 24"><path d="M4 19V9m8 10V4m8 15v-6"/></symbol>
+    <symbol id="chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <a class="brand" href="#lookup"><img src="./mark.svg" alt="" width="34" height="34">ManualTrace</a>
+      <nav aria-label="Workspace">
+        <a href="#lookup"><svg><use href="#search"/></svg>Lookup</a>
+        <a href="#evaluation"><svg><use href="#chart"/></svg>Evaluation</a>
+        <a href="#library"><svg><use href="#book"/></svg>Manuals</a>
+      </nav>
+      <a class="github" href="https://github.com/Senhong-Wang/manualtrace">GitHub <svg><use href="#up"/></svg></a>
+    </div>
+  </header>
+  <main class="wrap">
+    <noscript>This interactive retrieval demo needs JavaScript. The source and evaluation snapshot are available on GitHub.</noscript>
+    <section id="lookup">
+      <div class="hero">
+        <div>
+          <div class="eyebrow"><span class="dot"></span> Inspection cameras</div>
+          <h1>Ask the manual<span>.</span></h1>
+          <p>Two models share a fault code. See which source applies and why.</p>
+        </div>
+        <img src="./camera.svg" alt="" class="camera">
+      </div>
+      <form id="query-form">
+        <svg><use href="#search"/></svg>
+        <input id="query" type="search" required maxlength="300" aria-label="Question about VX-4 or VX-7" placeholder="Ask about VX-4 or VX-7…" autocomplete="off" value="What is E17 on VX-7?">
+        <button class="primary" type="submit">Search <svg><use href="#arrow"/></svg></button>
+      </form>
+      <div id="examples" class="examples"><span>Try</span></div>
+      <div class="results">
+        <article class="answer card" aria-live="polite" aria-atomic="true" id="answer"></article>
+        <aside class="card trace">
+          <div class="flex">
+            <h2><svg><use href="#trace"/></svg> Retrieval trace</h2>
+            <span class="small mono">BM25 SCORE</span>
+          </div>
+          <div id="ranking"></div>
+          <div class="trace-foot" id="trace-foot"></div>
+        </aside>
+      </div>
+    </section>
+    <section id="evaluation" hidden>
+      <div class="intro">
+        <div class="eyebrow"><span class="dot"></span> Regression suite</div>
+        <h1>Evaluation<span>.</span></h1>
+        <p>Compare four strategies on the same hand-written questions in English, German and Chinese.</p>
+      </div>
+      <div id="metrics" class="card"></div>
+      <p class="note">A pass requires the exact current section or a correct refusal. These synthetic checks measure citation choice, not LLM answer quality. <a href="https://github.com/Senhong-Wang/manualtrace/blob/main/eval/README.md">Read the protocol ↗</a></p>
+      <div class="flex filters"><h2>Case explorer</h2>
+        <div><select aria-label="Retrieval strategy" id="method"></select>
+        <select aria-label="Filter results" id="scope"><option value="all">All cases</option><option value="failed">Misses only</option><option value="passed">Passes only</option></select></div>
+      </div>
+      <div id="cases" class="card"></div>
+    </section>
+    <section id="library" hidden>
+      <div class="intro">
+        <div class="eyebrow"><span class="dot"></span> Source library</div>
+        <h1>Camera manuals<span>.</span></h1>
+        <p>Open a section to read its original text. Archived sections remain visible for comparison.</p>
+      </div>
+      <div class="examples" id="models"></div>
+      <div id="pages"></div>
+    </section>
+    <footer><span>Fictional manuals · Runs in your browser</span><a href="https://github.com/Senhong-Wang/manualtrace#connect-an-ai-assistant">Connect via MCP <svg><use href="#up"/></svg></a></footer>
+  </main>
+</body>
+</html>

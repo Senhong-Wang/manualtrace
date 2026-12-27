@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="870" height="308" viewBox="0 0 870 308">
+<title>ManualTrace · What is E17 on VX-7? · Top four results with glossary and evidence checks</title>
+<rect width="870" height="308" rx="16" fill="#112d33"/>
+<g font-family="Arial,sans-serif" fill="#edf8f6">
+<text x="36" y="53" font-size="29" font-weight="bold">What is E17 on VX-7?</text>
+<text x="834" y="49" font-size="18" text-anchor="end" fill="#77ebc9">ManualTrace</text>
+<g font-size="15" fill="#b1c8cc" letter-spacing="1.5">
+<text x="36" y="94">SECTION</text><text x="252" y="94">BM25 SCORE</text><text x="676" y="94">DECISION</text></g></g>
+<g font-family="Consolas,monospace" font-size="18">
+<g transform="translate(36 131)" fill="#c0d3d5">
+<text x="0" y="6" xml:space="preserve">VX-7   R4   §2.1</text>
+<rect x="216" y="-6" width="300" height="12" rx="6" fill="#304e53"/>
+<rect x="216" y="-6" width="300" height="12" rx="6" fill="#76969a"/>
+<text x="544" y="6">3.30</text>
+<text x="640" y="6" font-family="Arial,sans-serif">Old revision</text>
+</g>
+<g transform="translate(36 175)" fill="#c0d3d5">
+<text x="0" y="6" xml:space="preserve">VX-4   R2   §2.1</text>
+<rect x="216" y="-6" width="300" height="12" rx="6" fill="#304e53"/>
+<rect x="216" y="-6" width="234" height="12" rx="6" fill="#76969a"/>
+<text x="544" y="6">2.58</text>
+<text x="640" y="6" font-family="Arial,sans-serif">Other model</text>
+</g>
+<g transform="translate(36 219)" fill="#77ebc9">
+<text x="0" y="6" xml:space="preserve">VX-7   R5   §2.1</text>
+<rect x="216" y="-6" width="300" height="12" rx="6" fill="#304e53"/>
+<rect x="216" y="-6" width="185" height="12" rx="6" fill="#77ebc9"/>
+<text x="544" y="6">2.04</text>
+<text x="640" y="6" font-family="Arial,sans-serif">Selected</text>
+</g>
+<g transform="translate(36 263)" fill="#c0d3d5">
+<text x="0" y="6" xml:space="preserve">VX-4   R3   §2.1</text>
+<rect x="216" y="-6" width="300" height="12" rx="6" fill="#304e53"/>
+<rect x="216" y="-6" width="125" height="12" rx="6" fill="#76969a"/>
+<text x="544" y="6">1.37</text>
+<text x="640" y="6" font-family="Arial,sans-serif">Other model</text>
+</g>
+</g></svg>
