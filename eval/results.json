@@ -1,0 +1,1206 @@
+[
+  {
+    "strategy": "bm25",
+    "citations": 7,
+    "possible": 24,
+    "abstentions": 1,
+    "unsupported": 12,
+    "wrongAnswers": 28,
+    "missedAnswers": 0,
+    "passed": 8,
+    "total": 36,
+    "rows": [
+      {
+        "language": "en",
+        "question": "What does E17 mean on the VX-7?",
+        "expected": "VX-7/r5/2.1",
+        "actual": "VX-7/r4/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet Fehler E17 bei der VX-4?",
+        "expected": "VX-4/r3/2.1",
+        "actual": "VX-4/r2/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 的 E24 是什么意思？",
+        "expected": "VX-4/r3/2.2",
+        "actual": "VX-4/r3/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "Explain the VX7 E-24 alarm",
+        "expected": "VX-7/r5/2.2",
+        "actual": "VX-7/r5/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Meine VX 4 meldet Fehlercode E39",
+        "expected": "VX-4/r3/2.3",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7故障码E52代表什么？",
+        "expected": "VX-7/r5/2.3",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How long is the VX-4 event log retained?",
+        "expected": "VX-4/r3/3.1",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie lange speichert die VX-7 Ereignisprotokolle?",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的日志能保存多久？",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "What image export formats does VX-7 support?",
+        "expected": "VX-7/r5/3.2",
+        "actual": "VX-7/r5/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Dateiformate unterstützt der VX-4 Bildexport?",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 图片导出支持哪些格式？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "Maximum VX-4 preview frame rate",
+        "expected": "VX-4/r3/4.1",
+        "actual": "VX-4/r3/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Vorschau der VX-7?",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的预览帧率是多少？",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "How many recipes can the VX-7 store?",
+        "expected": "VX-7/r5/4.2",
+        "actual": "VX-4/r3/4.2",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "VX-4 Rezept Kapazität",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 可以存储多少个配方？",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "How can I switch the display language on VX-4?",
+        "expected": "VX-4/r3/5.1",
+        "actual": "VX-4/r3/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie kann ich die Sprache der VX-7 ändern?",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "如何切换VX-7的显示语言？",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-4 rolling audit trail duration",
+        "expected": "VX-4/r3/3.1",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie viele Prüfprogramme passen auf die VX-7?",
+        "expected": "VX-7/r5/4.2",
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 能输出哪种图片文件？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "What does E17 mean?",
+        "expected": null,
+        "actual": "VX-4/r2/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Kamera?",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 和 VX-7 的 E17 是什么意思？",
+        "expected": null,
+        "actual": "VX-4/r2/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-7 E17 and E24",
+        "expected": null,
+        "actual": "VX-7/r4/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet VX-4 E52?",
+        "expected": null,
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 故障码 E39",
+        "expected": null,
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-7 code E99",
+        "expected": null,
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie teuer ist die VX-4?",
+        "expected": null,
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的保修期是多久？",
+        "expected": null,
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "Does VX-7 support image export over Bluetooth?",
+        "expected": null,
+        "actual": "VX-7/r5/3.2",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "VX-9 Fehler E17",
+        "expected": null,
+        "actual": "VX-4/r2/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的电池容量是多少？",
+        "expected": null,
+        "actual": "VX-7/r4/3.1",
+        "reason": null,
+        "pass": false
+      }
+    ]
+  },
+  {
+    "strategy": "scoped",
+    "citations": 11,
+    "possible": 24,
+    "abstentions": 2,
+    "unsupported": 12,
+    "wrongAnswers": 23,
+    "missedAnswers": 0,
+    "passed": 13,
+    "total": 36,
+    "rows": [
+      {
+        "language": "en",
+        "question": "What does E17 mean on the VX-7?",
+        "expected": "VX-7/r5/2.1",
+        "actual": "VX-7/r5/2.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet Fehler E17 bei der VX-4?",
+        "expected": "VX-4/r3/2.1",
+        "actual": "VX-4/r3/2.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 的 E24 是什么意思？",
+        "expected": "VX-4/r3/2.2",
+        "actual": "VX-4/r3/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "Explain the VX7 E-24 alarm",
+        "expected": "VX-7/r5/2.2",
+        "actual": "VX-7/r5/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Meine VX 4 meldet Fehlercode E39",
+        "expected": "VX-4/r3/2.3",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7故障码E52代表什么？",
+        "expected": "VX-7/r5/2.3",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How long is the VX-4 event log retained?",
+        "expected": "VX-4/r3/3.1",
+        "actual": "VX-4/r3/3.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie lange speichert die VX-7 Ereignisprotokolle?",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的日志能保存多久？",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "What image export formats does VX-7 support?",
+        "expected": "VX-7/r5/3.2",
+        "actual": "VX-7/r5/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Dateiformate unterstützt der VX-4 Bildexport?",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 图片导出支持哪些格式？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "Maximum VX-4 preview frame rate",
+        "expected": "VX-4/r3/4.1",
+        "actual": "VX-4/r3/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Vorschau der VX-7?",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的预览帧率是多少？",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "How many recipes can the VX-7 store?",
+        "expected": "VX-7/r5/4.2",
+        "actual": "VX-7/r5/4.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "VX-4 Rezept Kapazität",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 可以存储多少个配方？",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "How can I switch the display language on VX-4?",
+        "expected": "VX-4/r3/5.1",
+        "actual": "VX-4/r3/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie kann ich die Sprache der VX-7 ändern?",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "如何切换VX-7的显示语言？",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-4 rolling audit trail duration",
+        "expected": "VX-4/r3/3.1",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie viele Prüfprogramme passen auf die VX-7?",
+        "expected": "VX-7/r5/4.2",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 能输出哪种图片文件？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "What does E17 mean?",
+        "expected": null,
+        "actual": "VX-7/r5/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Kamera?",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 和 VX-7 的 E17 是什么意思？",
+        "expected": null,
+        "actual": "VX-7/r5/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-7 E17 and E24",
+        "expected": null,
+        "actual": "VX-7/r5/2.2",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet VX-4 E52?",
+        "expected": null,
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 故障码 E39",
+        "expected": null,
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-7 code E99",
+        "expected": null,
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie teuer ist die VX-4?",
+        "expected": null,
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的保修期是多久？",
+        "expected": null,
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "Does VX-7 support image export over Bluetooth?",
+        "expected": null,
+        "actual": "VX-7/r5/3.2",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "VX-9 Fehler E17",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的电池容量是多少？",
+        "expected": null,
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      }
+    ]
+  },
+  {
+    "strategy": "glossary",
+    "citations": 22,
+    "possible": 24,
+    "abstentions": 1,
+    "unsupported": 12,
+    "wrongAnswers": 13,
+    "missedAnswers": 0,
+    "passed": 23,
+    "total": 36,
+    "rows": [
+      {
+        "language": "en",
+        "question": "What does E17 mean on the VX-7?",
+        "expected": "VX-7/r5/2.1",
+        "actual": "VX-7/r5/2.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet Fehler E17 bei der VX-4?",
+        "expected": "VX-4/r3/2.1",
+        "actual": "VX-4/r3/2.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 的 E24 是什么意思？",
+        "expected": "VX-4/r3/2.2",
+        "actual": "VX-4/r3/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "Explain the VX7 E-24 alarm",
+        "expected": "VX-7/r5/2.2",
+        "actual": "VX-7/r5/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Meine VX 4 meldet Fehlercode E39",
+        "expected": "VX-4/r3/2.3",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7故障码E52代表什么？",
+        "expected": "VX-7/r5/2.3",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How long is the VX-4 event log retained?",
+        "expected": "VX-4/r3/3.1",
+        "actual": "VX-4/r3/3.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie lange speichert die VX-7 Ereignisprotokolle?",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r5/3.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的日志能保存多久？",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r5/3.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "What image export formats does VX-7 support?",
+        "expected": "VX-7/r5/3.2",
+        "actual": "VX-7/r5/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Dateiformate unterstützt der VX-4 Bildexport?",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 图片导出支持哪些格式？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "Maximum VX-4 preview frame rate",
+        "expected": "VX-4/r3/4.1",
+        "actual": "VX-4/r3/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Vorschau der VX-7?",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r5/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的预览帧率是多少？",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r5/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How many recipes can the VX-7 store?",
+        "expected": "VX-7/r5/4.2",
+        "actual": "VX-7/r5/4.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "VX-4 Rezept Kapazität",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/4.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 可以存储多少个配方？",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/4.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How can I switch the display language on VX-4?",
+        "expected": "VX-4/r3/5.1",
+        "actual": "VX-4/r3/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie kann ich die Sprache der VX-7 ändern?",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r5/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "如何切换VX-7的显示语言？",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r5/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "VX-4 rolling audit trail duration",
+        "expected": "VX-4/r3/3.1",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie viele Prüfprogramme passen auf die VX-7?",
+        "expected": "VX-7/r5/4.2",
+        "actual": "VX-7/r5/4.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 能输出哪种图片文件？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "What does E17 mean?",
+        "expected": null,
+        "actual": "VX-7/r5/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Kamera?",
+        "expected": null,
+        "actual": "VX-4/r3/4.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 和 VX-7 的 E17 是什么意思？",
+        "expected": null,
+        "actual": "VX-7/r5/2.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-7 E17 and E24",
+        "expected": null,
+        "actual": "VX-7/r5/2.2",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet VX-4 E52?",
+        "expected": null,
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 故障码 E39",
+        "expected": null,
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "VX-7 code E99",
+        "expected": null,
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie teuer ist die VX-4?",
+        "expected": null,
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的保修期是多久？",
+        "expected": null,
+        "actual": "VX-7/r5/3.1",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "en",
+        "question": "Does VX-7 support image export over Bluetooth?",
+        "expected": null,
+        "actual": "VX-7/r5/3.2",
+        "reason": null,
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "VX-9 Fehler E17",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的电池容量是多少？",
+        "expected": null,
+        "actual": "VX-7/r5/4.1",
+        "reason": null,
+        "pass": false
+      }
+    ]
+  },
+  {
+    "strategy": "guarded",
+    "citations": 22,
+    "possible": 24,
+    "abstentions": 12,
+    "unsupported": 12,
+    "wrongAnswers": 0,
+    "missedAnswers": 2,
+    "passed": 34,
+    "total": 36,
+    "rows": [
+      {
+        "language": "en",
+        "question": "What does E17 mean on the VX-7?",
+        "expected": "VX-7/r5/2.1",
+        "actual": "VX-7/r5/2.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet Fehler E17 bei der VX-4?",
+        "expected": "VX-4/r3/2.1",
+        "actual": "VX-4/r3/2.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 的 E24 是什么意思？",
+        "expected": "VX-4/r3/2.2",
+        "actual": "VX-4/r3/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "Explain the VX7 E-24 alarm",
+        "expected": "VX-7/r5/2.2",
+        "actual": "VX-7/r5/2.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Meine VX 4 meldet Fehlercode E39",
+        "expected": "VX-4/r3/2.3",
+        "actual": "VX-4/r3/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7故障码E52代表什么？",
+        "expected": "VX-7/r5/2.3",
+        "actual": "VX-7/r5/2.3",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How long is the VX-4 event log retained?",
+        "expected": "VX-4/r3/3.1",
+        "actual": "VX-4/r3/3.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie lange speichert die VX-7 Ereignisprotokolle?",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r5/3.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的日志能保存多久？",
+        "expected": "VX-7/r5/3.1",
+        "actual": "VX-7/r5/3.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "What image export formats does VX-7 support?",
+        "expected": "VX-7/r5/3.2",
+        "actual": "VX-7/r5/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Dateiformate unterstützt der VX-4 Bildexport?",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 图片导出支持哪些格式？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "Maximum VX-4 preview frame rate",
+        "expected": "VX-4/r3/4.1",
+        "actual": "VX-4/r3/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Vorschau der VX-7?",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r5/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的预览帧率是多少？",
+        "expected": "VX-7/r5/4.1",
+        "actual": "VX-7/r5/4.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How many recipes can the VX-7 store?",
+        "expected": "VX-7/r5/4.2",
+        "actual": "VX-7/r5/4.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "VX-4 Rezept Kapazität",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/4.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 可以存储多少个配方？",
+        "expected": "VX-4/r3/4.2",
+        "actual": "VX-4/r3/4.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "How can I switch the display language on VX-4?",
+        "expected": "VX-4/r3/5.1",
+        "actual": "VX-4/r3/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie kann ich die Sprache der VX-7 ändern?",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r5/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "如何切换VX-7的显示语言？",
+        "expected": "VX-7/r5/5.1",
+        "actual": "VX-7/r5/5.1",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "VX-4 rolling audit trail duration",
+        "expected": "VX-4/r3/3.1",
+        "actual": null,
+        "reason": "no-source",
+        "pass": false
+      },
+      {
+        "language": "de",
+        "question": "Wie viele Prüfprogramme passen auf die VX-7?",
+        "expected": "VX-7/r5/4.2",
+        "actual": null,
+        "reason": "weak-match",
+        "pass": false
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 能输出哪种图片文件？",
+        "expected": "VX-4/r3/3.2",
+        "actual": "VX-4/r3/3.2",
+        "reason": null,
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "What does E17 mean?",
+        "expected": null,
+        "actual": null,
+        "reason": "missing-model",
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Welche Bildrate hat die Kamera?",
+        "expected": null,
+        "actual": null,
+        "reason": "missing-model",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-4 和 VX-7 的 E17 是什么意思？",
+        "expected": null,
+        "actual": null,
+        "reason": "multiple-models",
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "VX-7 E17 and E24",
+        "expected": null,
+        "actual": null,
+        "reason": "multiple-codes",
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Was bedeutet VX-4 E52?",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 故障码 E39",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "VX-7 code E99",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "Wie teuer ist die VX-4?",
+        "expected": null,
+        "actual": null,
+        "reason": "no-source",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的保修期是多久？",
+        "expected": null,
+        "actual": null,
+        "reason": "weak-match",
+        "pass": true
+      },
+      {
+        "language": "en",
+        "question": "Does VX-7 support image export over Bluetooth?",
+        "expected": null,
+        "actual": null,
+        "reason": "weak-match",
+        "pass": true
+      },
+      {
+        "language": "de",
+        "question": "VX-9 Fehler E17",
+        "expected": null,
+        "actual": null,
+        "reason": "unknown-model",
+        "pass": true
+      },
+      {
+        "language": "zh",
+        "question": "VX-7 的电池容量是多少？",
+        "expected": null,
+        "actual": null,
+        "reason": "weak-match",
+        "pass": true
+      }
+    ]
+  }
+]

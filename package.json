@@ -1,0 +1,17 @@
+{
+  "name": "manualtrace",
+  "version": "0.1.0",
+  "private": true,
+  "description": "A version-aware retrieval lab and read-only MCP tool for fictional camera manuals.",
+  "type": "module",
+  "engines": { "node": ">=22.12" },
+  "scripts": {
+    "test": "node --test",
+    "eval": "node eval/run.js",
+    "mcp": "node server.js"
+  },
+  "dependencies": {
+    "@modelcontextprotocol/sdk": "1.32.3",
+    "zod": "4.6.7"
+  }
+}
