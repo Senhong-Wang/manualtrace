@@ -4,7 +4,7 @@
 
 Two fictional inspection cameras share code `E17`. On the VX-4 it means a missing reference image. On the VX-7 it means clock drift. Even after choosing the VX-7, the top search result says **12 ms**. The current edition says **8 ms**.
 
-[**Try the live demo**](https://senhong-wang.github.io/manualtrace/) · [Explore 36 cases](https://senhong-wang.github.io/manualtrace/#evaluation) · [Connect an AI assistant](#connect-an-ai-assistant) · [中文说明](ZH.md)
+[**Try the live demo**](https://senhong-wang.github.io/manualtrace/) · [Explore 36 cases](https://senhong-wang.github.io/manualtrace/#evaluation) · [Python MCP walkthrough](examples/README.md) · [中文说明](ZH.md)
 
 [![The first result is obsolete, the second is for another model and the third is the current VX-7 section](assets/trace.svg)](https://senhong-wang.github.io/manualtrace/)
 
@@ -61,6 +61,8 @@ python -m http.server 8000 --bind 127.0.0.1 --directory docs
 Open [localhost:8000](http://127.0.0.1:8000/). The evaluation runs in the browser against the same cases as the CLI.
 
 ## Connect an AI assistant
+
+**Try a client without a model.** The [Python example](examples/README.md) starts the local Node server, discovers the tool and makes five calls. It checks each citation against the current manual before displaying any text. [See the recorded exchange](examples/vx7.txt) or [inspect the failure tests](examples/test_verified_client.py).
 
 After `npm ci`, configure a client that supports local Model Context Protocol servers. Replace the path with the absolute path to this checkout. Terminal output on stdout is reserved for MCP.
 

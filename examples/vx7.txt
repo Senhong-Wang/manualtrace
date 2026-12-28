@@ -1,0 +1,10 @@
+> What does E17 mean?
+  Clarify [missing-model]
+> What does E17 mean on VX-7?
+  Verified [VX-7/r5/2.1] E17 means the trigger clock differs from the line clock by more than 8 ms. Compare the two timestamps in Diagnostics → Timing.
+> Which image export formats and languages does VX-7 support?
+  Clarify [multiple-topics]
+> VX-7 image export formats
+  Verified [VX-7/r5/3.2] The image export panel supports PNG and TIFF files. Select TIFF to preserve the original 16-bit pixel values.
+> VX-7 display languages
+  Verified [VX-7/r5/5.1] Open Settings → Workspace → Language to choose English, German or Chinese. Each workspace keeps its own preference.
