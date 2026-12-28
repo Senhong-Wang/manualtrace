@@ -1,0 +1,65 @@
+[
+  {
+    "language": "en",
+    "supported": "Which VX-7 export format preserves the original pixel values?",
+    "expected": "VX-7/r5/3.2",
+    "unsupported": "Which VX-7 export format preserves the original timestamps?",
+    "why": "TIFF preserves pixel values. The manual mentions timestamps in diagnostics, without saying whether exports retain them."
+  },
+  {
+    "language": "en",
+    "supported": "Does VX-7 TIFF export preserve 16 bits?",
+    "expected": "VX-7/r5/3.2",
+    "unsupported": "Does VX-7 TIFF export preserve 12 bits?",
+    "why": "Only 16-bit pixel values are discussed. The number 12 occurs elsewhere in the library."
+  },
+  {
+    "language": "en",
+    "supported": "Can I set language preferences for each VX-7 workspace?",
+    "expected": "VX-7/r5/5.1",
+    "unsupported": "Can I set language preferences for each VX-7 user?",
+    "why": "VX-7 associates language with a workspace. Only VX-4 describes a user preference."
+  },
+  {
+    "language": "de",
+    "supported": "Wofür steht E52 bei der VX-7?",
+    "expected": "VX-7/r5/2.3",
+    "unsupported": "Wofür steht E52S bei der VX-7?",
+    "why": "E52 names a missing color profile. E52S is a different code with no entry."
+  },
+  {
+    "language": "de",
+    "supported": "Welches Dateiformat unterstützt die VX-4 beim Bildexport?",
+    "expected": "VX-4/r3/3.2",
+    "unsupported": "Welches Dateiformat unterstützt die VX-4 beim Bildexport über WLAN?",
+    "why": "The export panel saves PNG files. The text says nothing about wireless export."
+  },
+  {
+    "language": "de",
+    "supported": "Warum meldet die VX-4 E17?",
+    "expected": "VX-4/r3/2.1",
+    "unsupported": "Warum meldet die VX-4 E17 nicht?",
+    "why": "The manual explains why E17 appears. It does not diagnose a failure to raise the alarm."
+  },
+  {
+    "language": "zh",
+    "supported": "请问，VX-7 的日志保留多久？",
+    "expected": "VX-7/r5/3.1",
+    "unsupported": "请问，VX-7 的图片保留多久？",
+    "why": "The 30-day retention period covers logs. No image lifetime is specified."
+  },
+  {
+    "language": "zh",
+    "supported": "VX-4 的显示语言可以切换吗？",
+    "expected": "VX-4/r3/5.1",
+    "unsupported": "VX-4 的显示语言可以自动切换吗？",
+    "why": "Settings provide a manual switch. The text never describes automatic language selection."
+  },
+  {
+    "language": "zh",
+    "supported": "请问 VX-4 的预览帧率是多少呢？",
+    "expected": "VX-4/r3/4.1",
+    "unsupported": "请问 VX-40 的预览帧率是多少呢？",
+    "why": "VX-4 has a documented frame rate. VX-40 has no manual."
+  }
+]
