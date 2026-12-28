@@ -34,6 +34,12 @@ These are hand-written regression cases on 20 fictional sections, including four
 
 [Method and failure analysis](eval/README.md) · [Questions and labels](docs/lib/cases.js) · [All decisions](eval/results.json) · [Automated checks](.github/workflows/check.yml)
 
+### What breaks on new wording?
+
+Select **Two topics** in the [demo](https://senhong-wang.github.io/manualtrace/). The original retriever answered a question about export formats **and** languages with a passage about formats alone. The tool now asks for two lookups.
+
+On a [separate 30-question challenge](eval/challenge/README.md), this change removed the one partial citation. The tool still missed **8 of 15** answerable requests. Run `node eval/challenge/run.js` to compare each decision to the frozen baseline.
+
 ## Run locally
 
 Use Node.js 22.12 or newer. The test suite starts an MCP client and server over standard input and output, then checks the response and refusal paths.

@@ -24,6 +24,10 @@ test("a real stdio client discovers and calls the read-only tool", { timeout: 15
   assert.equal(refusal.structuredContent.status, "abstained");
   assert.equal(refusal.structuredContent.source, null);
   assert.doesNotMatch(JSON.stringify(refusal), /8 ms|12 ms/);
+  const partial = await lookup("Which image export formats and languages does VX-7 support?");
+  assert.equal(partial.structuredContent.reason, "multiple-topics");
+  assert.equal(partial.structuredContent.source, null);
+  assert.doesNotMatch(JSON.stringify(partial), /PNG|TIFF/);
   for (const bad of [" ", "x".repeat(301), 17]) {
     assert.ok((await lookup(bad)).isError);
   }

@@ -28,7 +28,7 @@ The [implementation](../docs/lib/retrieve.js) uses BM25 with k1 of 1.2 and b of 
 
 A strict gate reduces the number of passages that reach a downstream assistant. It can also hide useful pages from people who use different vocabulary. A useful next experiment is to compare lexical and semantic retrieval on new paraphrases, while keeping the revision and code checks fixed. Adding these two phrases to the glossary alone would say little about generalization.
 
-Even a correct section may only partially answer a compound question. A lexical overlap test cannot prove that the excerpt entails every requested fact. The browser intentionally reveals all ranked candidates. Only the single accepted excerpt or a clarification goes to the MCP client.
+Even a correct section may only partially answer a compound question. A [separate multilingual challenge](challenge/README.md) caught a query that matched three out of four topic terms while dropping the language request. The tool now asks for separate lookups if it detects a conjunction and a missing term from another current heading for the same model. A lexical overlap test still cannot prove that the excerpt entails every requested fact. The browser intentionally reveals all ranked candidates. Only the single accepted excerpt or a clarification goes to the MCP client.
 
 ## Reproduce
 

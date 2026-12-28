@@ -1,0 +1,66 @@
+{
+  "revision": "895b9227254d25350f94fed3ef8a44f05fb5a8b7",
+  "strategy": "guarded",
+  "rows": [
+    {
+      "id": "duplicate-frame",
+      "en": "VX-7/r5/2.2",
+      "de": "weak-match",
+      "zh": "VX-7/r5/2.2"
+    },
+    {
+      "id": "log-history",
+      "en": "VX-4/r3/3.1",
+      "de": "VX-4/r3/3.1",
+      "zh": "VX-4/r3/3.1"
+    },
+    {
+      "id": "pixel-depth",
+      "en": "weak-match",
+      "de": "weak-match",
+      "zh": "weak-match"
+    },
+    {
+      "id": "archived-recipes",
+      "en": "VX-4/r3/4.2",
+      "de": "weak-match",
+      "zh": "weak-match"
+    },
+    {
+      "id": "workspace-language",
+      "en": "VX-7/r5/5.1",
+      "de": "weak-match",
+      "zh": "weak-match"
+    },
+    {
+      "id": "near-model",
+      "en": "unknown-model",
+      "de": "unknown-model",
+      "zh": "unknown-model"
+    },
+    {
+      "id": "two-topics",
+      "en": "VX-7/r5/3.2",
+      "de": "weak-match",
+      "zh": "weak-match"
+    },
+    {
+      "id": "image-retention",
+      "en": "ambiguous",
+      "de": "weak-match",
+      "zh": "ambiguous"
+    },
+    {
+      "id": "wrong-camera-detail",
+      "en": "weak-match",
+      "de": "weak-match",
+      "zh": "weak-match"
+    },
+    {
+      "id": "export-speed",
+      "en": "weak-match",
+      "de": "weak-match",
+      "zh": "weak-match"
+    }
+  ]
+}

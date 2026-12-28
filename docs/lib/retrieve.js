@@ -77,6 +77,20 @@ function indexPages(expand) {
 const plain = indexPages(false);
 const multilingual = indexPages(true);
 
+// A single citation must not silently drop a second requested feature.
+// Only current headings for the same model can supply the competing topic.
+const headings = manuals
+  .filter(page => page.revision === editions[page.model])
+  .map(page => ({ page, terms: tokenize(page.title, true) }));
+
+function needsAnotherSection(question, topic, best) {
+  if (!/(?:\b(?:and|und)\b|和|以及|&)/iu.test(question)) return false;
+  const missing = topic.filter(term => !best.matched.includes(term));
+  return headings.some(({ page, terms }) =>
+    page.model === best.page.model && page.id !== best.page.id &&
+    terms.some(term => missing.includes(term)));
+}
+
 function rank(terms, { entries, df, mean }) {
   // BM25 with k1 = 1.2 and b = 0.75. Compute statistics over the same full
   // corpus for every scope, so a filter never changes a displayed score.
@@ -98,6 +112,7 @@ export const explanations = {
   "multiple-models": "Ask about one model at a time so that each answer has a single source.",
   "unknown-model": "This library only covers VX-4 and VX-7. Check the model number.",
   "multiple-codes": "Include just one fault code per lookup.",
+  "multiple-topics": "This question appears to need more than one section. Ask about each feature separately.",
   "unsupported-revision": "This tool only answers from current editions. Remove the revision to check the latest manual.",
   "no-topic": "Include a code or a topic such as log retention, image export or preview frame rate.",
   "no-source": "No current section covers that request for this model. Check the code or try a narrower question.",
@@ -138,6 +153,7 @@ export function retrieve(question, strategy = "guarded") {
     else if (/\b(?:revision|edition|rev\.?|version|r)\s*\d+/i.test(question)) reason = "unsupported-revision";
     else if (!topic.length) reason = "no-topic";
     else if (!supported.length) reason = "no-source";
+    else if (needsAnotherSection(question, topic, best)) reason = "multiple-topics";
     else if (topic.some(t => !multilingual.df.has(t)) || supported.length / topic.length < 0.65) reason = "weak-match";
     else if (!codes.length && runnerUp && runnerUp.score / best.score > 0.9) reason = "ambiguous";
   }

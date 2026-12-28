@@ -9,6 +9,7 @@ const examples = new Map([
   ["VX-7 · E17", defaultQuery],
   ["VX-4 · E17", "What does E17 mean on the VX-4?"],
   ["No model", "What does E17 mean?"],
+  ["Two topics", "Which image export formats and languages does VX-7 support?"],
   ["Unknown code", "What does E99 mean on VX-7?"],
   ["Deutsch", "Wie lange speichert die VX-7 Ereignisprotokolle?"],
   ["中文", "VX-4 可以存储多少个配方？"],

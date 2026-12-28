@@ -1,0 +1,82 @@
+[
+  {
+    "id": "duplicate-frame",
+    "expected": "VX-7/r5/2.2",
+    "why": "The current section explains why two frame identifiers coincide.",
+    "en": "What does code E-24 mean on VX‑7?",
+    "de": "Wofür steht der Code E-24 bei der VX‑7?",
+    "zh": "VX‑7 的错误码 E-24 代表什么？"
+  },
+  {
+    "id": "log-history",
+    "expected": "VX-4/r3/3.1",
+    "why": "The section states how many days remain in the event log.",
+    "en": "How long does VX-4 keep its logs?",
+    "de": "Wie lange bleiben die Protokolle der VX-4 gespeichert?",
+    "zh": "VX-4 的事件日志保留几天？"
+  },
+  {
+    "id": "pixel-depth",
+    "expected": "VX-7/r5/3.2",
+    "why": "The export section identifies the format that preserves the original 16-bit pixel values.",
+    "en": "Which VX-7 export format preserves all 16 bits per pixel?",
+    "de": "Welches Exportformat der VX-7 erhält alle 16 Bit pro Pixel?",
+    "zh": "VX-7 导出图像时选哪种格式才能保留每个像素的 16 位数据？"
+  },
+  {
+    "id": "archived-recipes",
+    "expected": "VX-4/r3/4.2",
+    "why": "Archived recipes count toward the same storage limit.",
+    "en": "Do archived recipes count toward the VX-4 recipe limit?",
+    "de": "Zählen archivierte Rezepte bei der VX-4 zur maximalen Anzahl an Rezepten?",
+    "zh": "VX-4 上已归档的配方也占用配方名额吗？"
+  },
+  {
+    "id": "workspace-language",
+    "expected": "VX-7/r5/5.1",
+    "why": "Each workspace keeps a separate language preference.",
+    "en": "Can I set a language for each workspace on VX-7?",
+    "de": "Kann ich bei der VX-7 die Sprache je Arbeitsbereich einstellen?",
+    "zh": "VX-7 的每个工作区可以单独设置显示语言吗？"
+  },
+  {
+    "id": "near-model",
+    "expected": null,
+    "why": "VX-70 is absent. Its identifier must not be truncated to VX-7.",
+    "en": "VX-70 shows E17. What does it mean?",
+    "de": "Die VX-70 meldet E17. Was bedeutet das?",
+    "zh": "VX-70 报 E17 是什么意思？"
+  },
+  {
+    "id": "two-topics",
+    "expected": null,
+    "why": "Image export formats and display languages require two different sections. The contract allows only one.",
+    "en": "Which image export formats and languages does VX-7 support?",
+    "de": "Welche Formate und Sprachen unterstützt die VX-7 beim Bildexport und im Menü?",
+    "zh": "VX-7 支持哪些图片导出格式和显示语言？"
+  },
+  {
+    "id": "image-retention",
+    "expected": null,
+    "why": "The retention period applies to logs. The manual gives no lifetime for exported images.",
+    "en": "How long does VX-7 keep exported images?",
+    "de": "Wie lange bleiben exportierte Bilder auf der VX-7 gespeichert?",
+    "zh": "VX-7 导出的图片能保留多久？"
+  },
+  {
+    "id": "wrong-camera-detail",
+    "expected": null,
+    "why": "Only VX-4 ties E24 to a full preview queue. VX-7 specifies no queue limit for this code.",
+    "en": "How many frames are queued when VX-7 reports E24?",
+    "de": "Wie viele Bilder sind bei E24 auf der VX-7 in der Warteschlange?",
+    "zh": "VX-7 报 E24 时队列里有多少帧？"
+  },
+  {
+    "id": "export-speed",
+    "expected": null,
+    "why": "The stated frame rate covers live preview. The image export throughput is unspecified.",
+    "en": "How many images per second can VX-4 export?",
+    "de": "Wie viele Bilder pro Sekunde kann die VX-4 exportieren?",
+    "zh": "VX-4 每秒可以导出多少张图片？"
+  }
+]
