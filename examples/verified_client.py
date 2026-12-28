@@ -5,6 +5,8 @@ import asyncio
 import json
 import subprocess
 import sys
+from collections.abc import AsyncIterator
+from contextlib import asynccontextmanager
 from datetime import timedelta
 from pathlib import Path
 
@@ -28,55 +30,79 @@ def load_catalog() -> dict:
     return json.loads(output.stdout)
 
 
-def verify(result: CallToolResult, catalog: dict, model: str, *,
-           section: str | None = None, refusal: str | None = None) -> str:
-    """Render only validated evidence or the expected clarification reason."""
-    if (section is None) == (refusal is None):
-        raise ValueError("Specify exactly one expected section or refusal")
+def read_reply(result: CallToolResult) -> dict:
+    """Validate the decision before acting on it, including a request to clarify."""
     data = result.structuredContent
-    if result.isError or not data:
+    if (result.isError or not isinstance(data, dict)
+            or not {"status", "reason", "source", "message"} <= data.keys()
+            or not isinstance(data["message"], str)):
         raise EvidenceError("The lookup failed or returned no structured evidence")
-    source = data.get("source")
-    if refusal is not None:
-        if (data.get("status") != "abstained" or data.get("reason") != refusal
-                or "source" not in data or source is not None):
-            raise EvidenceError("Expected a clarification without a passage")
-        return f"Clarify [{refusal}]"
+    source, reason = data["source"], data["reason"]
+    if data["status"] == "abstained" and source is None and isinstance(reason, str) and reason:
+        return data
+    if (data["status"] == "cited" and reason is None
+            and isinstance(source, dict) and isinstance(source.get("id"), str)):
+        return data
+    raise EvidenceError("Inconsistent citation or refusal")
 
-    if (data.get("status") != "cited" or data.get("reason") is not None
-            or not isinstance(source, dict) or not isinstance(source.get("id"), str)):
+
+def verified_quote(data: dict, catalog: dict, model: str, *,
+                   section: str | None = None, code: str | None = None) -> str:
+    """Check a validated reply against the current manual and known constraints."""
+    if data["status"] != "cited":
         raise EvidenceError("Expected a cited section")
+    source = data["source"]
     page = catalog.get(source["id"])
-    if not page or page["model"] != model or page["section"] != section:
+    if (not page or page["model"] != model
+            or (section is not None and page["section"] != section)
+            or (code is not None and page["code"] != code)):
         raise EvidenceError("Missing, obsolete or out-of-scope citation")
     if source != page or data.get("message") != page["text"]:
         raise EvidenceError("Citation metadata or quotation differs from the manual")
     return f'Verified [{page["id"]}] {page["text"]}'
 
 
-async def replay(model: str) -> list[str]:
-    catalog = load_catalog()
+def verify(result: CallToolResult, catalog: dict, model: str, *,
+           section: str | None = None, refusal: str | None = None) -> str:
+    """Require the scripted section or clarification for this replay step."""
+    if (section is None) == (refusal is None):
+        raise ValueError("Specify exactly one expected section or refusal")
+    data = read_reply(result)
+    if refusal is not None:
+        if data["reason"] != refusal:
+            raise EvidenceError("Expected a clarification without a passage")
+        return f"Clarify [{refusal}]"
+    return verified_quote(data, catalog, model, section=section)
+
+
+@asynccontextmanager
+async def manual_session() -> AsyncIterator[ClientSession]:
     params = StdioServerParameters(command="node", args=[str(ROOT / "server.js")])
-    transcript = []
     async with stdio_client(params) as (reader, writer):
         async with ClientSession(reader, writer, read_timeout_seconds=timedelta(seconds=15)) as session:
             await session.initialize()
             tools = await session.list_tools()
             if TOOL not in {tool.name for tool in tools.tools}:
                 raise EvidenceError("The server did not advertise lookup_manual")
+            yield session
 
-            async def ask(question: str, **expected: str) -> None:
-                result = await session.call_tool(TOOL, {"question": question})
-                answer = verify(result, catalog, model, **expected)
-                transcript.append(f"> {question}\n  {answer}")
 
-            # Scripted follow-ups only run after the expected clarification.
-            await ask("What does E17 mean?", refusal="missing-model")
-            await ask(f"What does E17 mean on {model}?", section="2.1")
-            await ask(f"Which image export formats and languages does {model} support?",
-                      refusal="multiple-topics")
-            await ask(f"{model} image export formats", section="3.2")
-            await ask(f"{model} display languages", section="5.1")
+async def replay(model: str) -> list[str]:
+    catalog = load_catalog()
+    transcript = []
+    async with manual_session() as session:
+        async def ask(question: str, **expected: str) -> None:
+            result = await session.call_tool(TOOL, {"question": question})
+            answer = verify(result, catalog, model, **expected)
+            transcript.append(f"> {question}\n  {answer}")
+
+        # Scripted follow-ups only run after the expected clarification.
+        await ask("What does E17 mean?", refusal="missing-model")
+        await ask(f"What does E17 mean on {model}?", section="2.1")
+        await ask(f"Which image export formats and languages does {model} support?",
+                  refusal="multiple-topics")
+        await ask(f"{model} image export formats", section="3.2")
+        await ask(f"{model} display languages", section="5.1")
     return transcript
 
 

@@ -53,7 +53,7 @@ class VerificationTests(unittest.TestCase):
     def test_clarification_must_have_no_source_and_the_right_reason(self):
         for source, reason in [(self.page, "missing-model"), (None, "no-source")]:
             result = CallToolResult(content=[], structuredContent={
-                "status": "abstained", "source": source, "reason": reason,
+                "status": "abstained", "source": source, "reason": reason, "message": "Clarify",
             })
             with self.assertRaises(EvidenceError):
                 verify(result, self.catalog, "VX-7", refusal="missing-model")

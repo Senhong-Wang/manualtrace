@@ -66,7 +66,9 @@ Open [localhost:8000](http://127.0.0.1:8000/). The evaluation runs in the browse
 
 ## Connect an AI assistant
 
-**Try a client without a model.** The [Python example](examples/README.md) starts the local Node server, discovers the tool and makes five calls. It checks each citation against the current manual before displaying any text. [See the recorded exchange](examples/vx7.txt) or [inspect the failure tests](examples/test_verified_client.py).
+**Ask your own question.** After the [Python setup](examples/README.md), run `python examples/ask.py "What does E17 mean?"`. The client asks which camera you have only when the MCP tool reports a missing model. It allows one follow-up, checks the returned quote against the current manual and stops if evidence is incomplete. Add `--max-calls 1` to see the same question end without a citation.
+
+The [one-call and two-call comparison](examples/README.md#what-the-extra-call-buys) uses a rule-based client and the real local MCP server. Across four synthetic codes and two camera choices, supplying the model led to six verified quotes and two refusals for undocumented combinations. A separate [five-call replay](examples/vx7.txt) shows how a scripted workflow can split two topics.
 
 After `npm ci`, configure a client that supports local Model Context Protocol servers. Replace the path with the absolute path to this checkout. Terminal output on stdout is reserved for MCP.
 
