@@ -38,7 +38,9 @@ These are hand-written regression cases on 20 fictional sections, including four
 
 Select **Two topics** in the [demo](https://senhong-wang.github.io/manualtrace/). The original retriever answered a question about export formats **and** languages with a passage about formats alone. The tool now asks for two lookups.
 
-On a [separate 30-question challenge](eval/challenge/README.md), this change removed the one partial citation. The tool still missed **8 of 15** answerable requests. Run `node eval/challenge/run.js` to compare each decision to the frozen baseline.
+On a [separate 30-question challenge](eval/challenge/README.md), this change removed the one partial citation. The tool still missed **8 of 15** answerable requests. In **7 of those 8** cases, the correct section already ranked first. Always taking the first eligible match would introduce **13 wrong citations** across the 30 questions.
+
+[Inspect the ranking and refusal analysis](eval/challenge/ranking.md) or run `node eval/challenge/run.js` to reproduce the comparison.
 
 ## Run locally
 

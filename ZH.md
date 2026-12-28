@@ -25,4 +25,6 @@
 
 另有一组[三语挑战题](eval/challenge/README.md)，将 10 个问题分别用英文、德文和中文表达。点击演示页的 **Two topics**，可以复现一个典型错误场景。用户同时问图片导出格式和界面语言，原版只引用了格式章节。现在系统会请用户分开提问。这项改动让挑战集的错引从 1 次降到 0 次，但 15 道可答题仍有 8 道被误拒。
 
-使用 Node.js 22.12 或更新版本，在仓库根目录依次运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run eval -- --check`。另运行 `node eval/challenge/run.js`，对照修改前后的每项决定。详见[复现步骤](README.md#run-locally)和[失败分析](eval/README.md#failure-analysis)。
+[候选排名报告](eval/challenge/ranking.md)把检索和引用分开评估。8 道误拒题里，正确章节有 7 次排第一，1 次排第二。每次误拒都同时出现了词表外用词和主题词覆盖率不足 65% 的情况。若保留型号、版次和故障码筛选，直接引用首个匹配主题的候选，则 30 题中会出现 13 次错引，其中 12 次来自本应拒答的问题。
+
+使用 Node.js 22.12 或更新版本，在仓库根目录依次运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run eval -- --check`。另运行 `node eval/challenge/run.js`，对照修改前后的每项决定及候选排名。详见[复现步骤](README.md#run-locally)和[失败分析](eval/README.md#failure-analysis)。

@@ -1,9 +1,11 @@
 import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
 import { test } from "node:test";
 import { cases } from "../docs/lib/cases.js";
 import { retrieve } from "../docs/lib/retrieve.js";
 import { manuals, editions } from "../docs/lib/manuals.js";
-import { baseline, compare, languages, outcome, questions, summarize } from "../eval/challenge/compare.js";
+import { baseline, compare, inspectRanking, languages, outcome, questions, summarize } from "../eval/challenge/compare.js";
+import { rankingStats, renderReport } from "../eval/challenge/report.js";
 
 test("each challenge intent has three distinct new phrasings and a documented label", () => {
   const seen = new Set(cases.map(item => item.question.normalize("NFKC").toLowerCase()));
@@ -56,4 +58,44 @@ test("challenge comparisons protect correct decisions while allowing known error
     (["citation", "refusal"].includes(row.previous) && row.current !== row.previous) ||
     (row.previous !== "wrong" && row.current === "wrong"));
   assert.deepEqual(regressions, []);
+});
+
+test("ranking preserves scope while vocabulary checks include the entire index", () => {
+  const trace = {
+    models: ["VX-7"], terms: ["vx7", "export", "image", "old", "newword"],
+    ranked: [
+      { page: { id: "archive" }, matched: ["old"], score: 9, exclude: "Old revision" },
+      { page: { id: "unrelated" }, matched: ["vx7"], score: 8 },
+      { page: { id: "other" }, matched: ["image"], score: 7, exclude: "Other model" },
+      { page: { id: "wrong" }, matched: ["vx7", "export"], score: 6 },
+      { page: { id: "target" }, matched: ["image"], score: 5 },
+    ],
+  };
+  assert.deepEqual(inspectRanking(trace, "target"), {
+    first: "wrong", rank: 2, matched: 1, terms: 4, unknown: ["newword"],
+  });
+  assert.equal(inspectRanking(trace, "archive").rank, null);
+});
+
+test("model-only matches cannot turn a refusal into a citation", () => {
+  const ranking = inspectRanking(retrieve("VX-7 warranty"), "VX-7/r5/3.1");
+  assert.equal(ranking.first, null);
+  assert.equal(ranking.rank, null);
+});
+
+test("rank cutoffs distinguish blocked, lower and absent targets and exclude unsupported queries", () => {
+  const data = [1, 2, 3, 4, null].map(rank => ({
+    expected: "target", current: "miss", ranking: { rank },
+  }));
+  data.push({ expected: null, current: "refusal", ranking: { rank: null } });
+  data.push({ expected: "target", current: "citation", ranking: { rank: 1 } });
+  assert.deepEqual(rankingStats(data), {
+    answerable: 6, top1: 2, top3: 4, cited: 1, blockedFirst: 1, rankedLower: 3, absent: 1,
+  });
+});
+
+test("the published ranking report matches a fresh replay", () => {
+  const file = new URL("../eval/challenge/ranking.md", import.meta.url);
+  assert.equal(readFileSync(file, "utf8"), renderReport(compare()),
+    "Review the changed rankings with node eval/challenge/run.js --write-report");
 });
