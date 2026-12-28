@@ -15,9 +15,9 @@ The examples and glossary were written during development. Treat this as a regre
 1. **Plain BM25** lowercases, normalizes identifiers and removes common question words. It ranks the full library and returns the first positive match. This intentionally simple baseline can return a result based on a model name alone.
 2. **Scope** removes superseded editions and enforces a model when one is present. Scores still use document frequencies from the full library.
 3. **Glossary** maps selected terms to a shared vocabulary on both sides. For example, German *Ereignisprotokolle* and Chinese *日志* map to *log*.
-4. **Evidence checks** require one known model, one topic and at most one explicit code. A code must belong to the selected section. Unsupported revisions, unknown terms and questions with insufficient overlap trigger refusal. For non-code questions a runner-up above 90% of the leading score triggers clarification.
+4. **Guarded lookup** normalizes selected question words and inflections, then requires one known model, one topic and at most one explicit code. A code must belong to the selected section. Unsupported revisions, unknown terms and incomplete coverage trigger refusal. For non-code questions a runner-up above 90% of the leading score triggers clarification.
 
-The [implementation](../docs/lib/retrieve.js) uses BM25 with k1 of 1.2 and b of 0.75. Document length includes the model, title and excerpt. Each distinct query term contributes once. Scores are ranking signals, not probabilities. Topic coverage excludes the model token. At least 65% of the remaining distinct tokens must occur in the leading section, and every topic token must exist somewhere in the expanded index. These are engineering heuristics, not calibrated thresholds.
+The [implementation](../docs/lib/retrieve.js) uses BM25 with k1 of 1.2 and b of 0.75. Document length includes the model, title and excerpt. Each distinct query term contributes once. Scores indicate rank. Topic coverage excludes the model token. All remaining normalized tokens must occur in the leading section. The [wording experiment](wording/README.md) tests normalization and this coverage rule separately against the former 65% threshold.
 
 ## Failure analysis
 

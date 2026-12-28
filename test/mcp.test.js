@@ -28,6 +28,12 @@ test("a real stdio client discovers and calls the read-only tool", { timeout: 15
   assert.equal(partial.structuredContent.reason, "multiple-topics");
   assert.equal(partial.structuredContent.source, null);
   assert.doesNotMatch(JSON.stringify(partial), /PNG|TIFF/);
+  const validDepth = await lookup("Does VX-7 TIFF export preserve 16 bits?");
+  assert.equal(validDepth.structuredContent.source.id, "VX-7/r5/3.2");
+  const otherDepth = await lookup("Does VX-7 TIFF export preserve 12 bits?");
+  assert.equal(otherDepth.structuredContent.reason, "partial-match");
+  assert.equal(otherDepth.structuredContent.source, null);
+  assert.doesNotMatch(JSON.stringify(otherDepth), /pixel values|16-bit|ranked/);
   for (const bad of [" ", "x".repeat(301), 17]) {
     assert.ok((await lookup(bad)).isError);
   }

@@ -38,9 +38,11 @@ These are hand-written regression cases on 20 fictional sections, including four
 
 Select **Two topics** in the [demo](https://senhong-wang.github.io/manualtrace/). The original retriever answered a question about export formats **and** languages with a passage about formats alone. The tool now asks for two lookups.
 
-On a [separate 30-question challenge](eval/challenge/README.md), this change removed the one partial citation. The tool still missed **8 of 15** answerable requests. In **7 of those 8** cases, the correct section already ranked first. Always taking the first eligible match would introduce **13 wrong citations** across the 30 questions.
+Now ask [**Does VX-7 TIFF export preserve 16 bits?**](https://senhong-wang.github.io/manualtrace/#lookup/tiff-16) Then [**change 16 to 12**](https://senhong-wang.github.io/manualtrace/#lookup/tiff-12). Only 16 is documented. Normalizing *bits* to *bit* helped the retriever find the passage for both questions. Requiring every topic term in that passage keeps the unsupported number out of the answer.
 
-[Inspect the ranking and refusal analysis](eval/challenge/ranking.md) or run `node eval/challenge/run.js` to reproduce the comparison.
+On [nine pairs of similar questions](eval/wording/README.md), normalization alone recovered nine answers but introduced three wrong citations. The stricter rule prevented all three. It also missed a valid follow-up about which format *keeps* the original pixel values. Run `node eval/wording/run.js` to compare four policies.
+
+On the [30-question multilingual challenge](eval/challenge/README.md), the current tool cites **8 of 15** expected sections and refuses all 15 unsupported requests. In [6 of the 7 misses](eval/challenge/ranking.md), the correct section already ranked first.
 
 ## Run locally
 

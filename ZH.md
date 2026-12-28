@@ -23,8 +23,12 @@
 
 在 36 道自建回归题中，24 道可回答的问题有 22 道命中正确章节，12 道应拒答的问题全部拒答。两道误拒涉及英文和德文改写。题目和词表在开发时共同设计，结果仅描述这些虚构用例。未在真实设备或用户流量上验证。
 
-另有一组[三语挑战题](eval/challenge/README.md)，将 10 个问题分别用英文、德文和中文表达。点击演示页的 **Two topics**，可以复现一个典型错误场景。用户同时问图片导出格式和界面语言，原版只引用了格式章节。现在系统会请用户分开提问。这项改动让挑战集的错引从 1 次降到 0 次，但 15 道可答题仍有 8 道被误拒。
+另有一组[三语挑战题](eval/challenge/README.md)，将 10 个问题分别用英文、德文和中文表达。点击演示页的 **Two topics**，可以复现一个典型错误场景。用户同时问图片导出格式和界面语言，原版只引用了格式章节。现在系统会请用户分开提问。加入问句归一化后，德语 E24 的问法也能命中。当前通过 23/30，15 道应拒题全部拒答，7 道误拒题中有 6 道的[正确章节已排在第一位](eval/challenge/ranking.md)。
 
-[候选排名报告](eval/challenge/ranking.md)把检索和引用分开评估。8 道误拒题里，正确章节有 7 次排第一，1 次排第二。每次误拒都同时出现了词表外用词和主题词覆盖率不足 65% 的情况。若保留型号、版次和故障码筛选，直接引用首个匹配主题的候选，则 30 题中会出现 13 次错引，其中 12 次来自本应拒答的问题。
+## 把 16 改成 12 会怎样
 
-使用 Node.js 22.12 或更新版本，在仓库根目录依次运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run eval -- --check`。另运行 `node eval/challenge/run.js`，对照修改前后的每项决定及候选排名。详见[复现步骤](README.md#run-locally)和[失败分析](eval/README.md#failure-analysis)。
+打开 [16 位提问](https://senhong-wang.github.io/manualtrace/#lookup/tiff-16)，再看[只改成 12 位的提问](https://senhong-wang.github.io/manualtrace/#lookup/tiff-12)。现行手册只说明保留 16 位像素值。旧版词表不认识复数 *bits*，两次都拒答。只做词形归一化时，第二问有 4/5 的主题词命中，数字 12 也在别处出现过，系统就会误引这段话。
+
+[四组对照实验](eval/wording/README.md)中，单做归一化能答对新增 9 组近似问句中的 9 道可答题，也会造成 3 次错引。要求同一章节覆盖所有保留的主题词，能拦下这 3 次错引。代价在后补的反例中很明显。把 *preserves* 换成 *keeps*，词表会把它理解成日志留存，导致本该回答的像素问题被拒。题目均为开发用合成案例。
+
+使用 Node.js 22.12 或更新版本，在仓库根目录依次运行 `npm ci --ignore-scripts`、`npm test` 和 `npm run eval -- --check`。运行 `node eval/wording/run.js` 比较四种策略，运行 `node eval/challenge/run.js` 查看挑战集的逐题排名。详见[复现步骤](README.md#run-locally)和[失败分析](eval/README.md#failure-analysis)。

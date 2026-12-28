@@ -5,6 +5,11 @@ import { evaluate } from "./lib/evaluate.js";
 const $ = selector => document.querySelector(selector);
 const input = $("#query");
 const defaultQuery = input.value;
+// Public links replay fixed examples. Free-form searches stay out of the URL.
+const replays = new Map([
+  ["#lookup/tiff-16", "Does VX-7 TIFF export preserve 16 bits?"],
+  ["#lookup/tiff-12", "Does VX-7 TIFF export preserve 12 bits?"],
+]);
 const examples = new Map([
   ["VX-7 · E17", defaultQuery],
   ["VX-4 · E17", "What does E17 mean on the VX-4?"],
@@ -125,6 +130,8 @@ function showRanking(result, expanded = false) {
 }
 
 function search(question) {
+  const replay = replays.get(location.hash);
+  if (replay && replay !== question) history.replaceState(null, "", "#lookup");
   input.value = question;
   const result = retrieve(question);
   showAnswer(result, retrieve(question, "bm25"));
@@ -213,6 +220,8 @@ function navigate() {
     if (link.hash === "#" + active) link.setAttribute("aria-current", "page");
     else link.removeAttribute("aria-current");
   }
+  const replay = replays.get(location.hash);
+  if (replay) search(replay);
   if (active === "evaluation") showEvaluation();
   if (active === "library") showLibrary(parts.join("/"));
   window.scrollTo(0, 0);
@@ -220,5 +229,5 @@ function navigate() {
 }
 
 window.addEventListener("hashchange", navigate);
-search(defaultQuery);
+if (!replays.has(location.hash)) search(defaultQuery);
 navigate();

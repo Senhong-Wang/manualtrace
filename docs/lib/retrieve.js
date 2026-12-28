@@ -77,6 +77,19 @@ function indexPages(expand) {
 const plain = indexPages(false);
 const multilingual = indexPages(true);
 
+// Query-only normalization keeps document frequencies and BM25 weights fixed.
+const questionWords = new Set(["wofür", "welches", "warum", "wieso", "weshalb"]);
+
+function normalizedTerms(question) {
+  const text = question.trim().replace(/^请问/u, "").replace(/[吗呢][?？。!！]*$/u, "");
+  return tokenize(text, true).filter(word => !questionWords.has(word)).map(word => {
+    // Only regular alphabetic forms with a known base. Never trim E52S, VX7S or ms.
+    if (multilingual.df.has(word) || !/^[a-z]{3,}s$/.test(word)) return word;
+    const base = word.slice(0, -1);
+    return multilingual.df.has(base) ? base : word;
+  });
+}
+
 // A single citation must not silently drop a second requested feature.
 // Only current headings for the same model can supply the competing topic.
 const headings = manuals
@@ -117,16 +130,18 @@ export const explanations = {
   "no-topic": "Include a code or a topic such as log retention, image export or preview frame rate.",
   "no-source": "No current section covers that request for this model. Check the code or try a narrower question.",
   "weak-match": "The evidence covers too little of the question. Try asking about a single code or feature.",
+  "partial-match": "The closest section leaves part of the question uncovered. Try a more specific lookup.",
   "ambiguous": "Two sections have similar support. Specify a fault code or a more precise feature.",
   "invalid-query": "Enter a question of 1 to 300 characters.",
 };
 
-export function retrieve(question, strategy = "guarded") {
+function search(question, strategy, { normalize = true, requireAll = true } = {}) {
   if (!strategies.includes(strategy)) throw new RangeError("Unknown retrieval strategy");
   const guarded = strategy === "guarded";
   const expand = guarded || strategy === "glossary";
   const valid = typeof question === "string" && question.trim().length && question.length <= 300;
-  const terms = valid ? [...new Set(tokenize(question, expand))] : [];
+  const words = !valid ? [] : guarded && normalize ? normalizedTerms(question) : tokenize(question, expand);
+  const terms = [...new Set(words)];
   const models = terms.filter(t => /^vx\d/.test(t)).map(t => "VX-" + t.slice(2));
   const codes = terms.filter(t => /^e\d/.test(t)).map(t => t.toUpperCase());
   const topic = terms.filter(t => !/^vx\d/.test(t));
@@ -154,7 +169,10 @@ export function retrieve(question, strategy = "guarded") {
     else if (!topic.length) reason = "no-topic";
     else if (!supported.length) reason = "no-source";
     else if (needsAnotherSection(question, topic, best)) reason = "multiple-topics";
-    else if (topic.some(t => !multilingual.df.has(t)) || supported.length / topic.length < 0.65) reason = "weak-match";
+    else if (topic.some(t => !multilingual.df.has(t))) reason = "weak-match";
+    // A detail in the index can belong to a different camera or chapter.
+    else if (requireAll && supported.length < topic.length) reason = "partial-match";
+    else if (!requireAll && supported.length / topic.length < 0.65) reason = "weak-match";
     else if (!codes.length && runnerUp && runnerUp.score / best.score > 0.9) reason = "ambiguous";
   }
   if (!reason && !best) reason = "no-source";
@@ -162,5 +180,19 @@ export function retrieve(question, strategy = "guarded") {
     strategy, terms, models, codes, ranked, reason,
     source: reason ? null : best.page,
     message: reason ? explanations[reason] : best.page.text,
+  };
+}
+
+export function retrieve(question, strategy = "guarded") {
+  return search(question, strategy);
+}
+
+// Offline comparison only. Neither the website nor MCP accepts policy overrides.
+export function compareWording(question) {
+  return {
+    original: search(question, "guarded", { normalize: false, requireAll: false }),
+    normalized: search(question, "guarded", { requireAll: false }),
+    full: search(question, "guarded", { normalize: false }),
+    selected: retrieve(question),
   };
 }
