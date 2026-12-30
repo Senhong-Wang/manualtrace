@@ -21,6 +21,7 @@ REFUSALS = {
     "missing-model", "multiple-models", "unknown-model", "multiple-codes",
     "multiple-topics", "unsupported-revision", "no-topic", "no-source",
     "weak-match", "partial-match", "ambiguous", "invalid-query",
+    "missing-location", "missing-duration",
 }
 
 

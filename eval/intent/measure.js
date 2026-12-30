@@ -58,3 +58,25 @@ export function stats(groups) {
     sameTerms: count(g => g.sameTerms),
   };
 }
+
+export function tables(frozen, current) {
+  const lines = [
+    "| Language | Groups | Direct first | Direct cited | Rewrite first | Rewrite cited | Wrong on contrast before | Wrong now |",
+    "| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |",
+  ];
+  for (const language of [...languages, "all"]) {
+    const filter = g => language === "all" || g.language === language;
+    const old = stats(frozen.filter(filter));
+    const now = stats(current.filter(filter));
+    lines.push("| " + [language.toUpperCase(), now.groups, now.directFirst, now.direct,
+      now.rewriteFirst, now.rewrite, old.falseCitations, now.falseCitations].join(" | ") + " |");
+  }
+  lines.push("", "| Change | Contrasts | Same terms as direct | Wrong before | Wrong now |",
+    "| --- | ---: | ---: | ---: | ---: |");
+  for (const change of new Set(prompts.map(item => item.change))) {
+    const old = stats(frozen.filter(g => g.change === change));
+    const now = stats(current.filter(g => g.change === change));
+    lines.push("| " + [change, now.groups, old.sameTerms, old.falseCitations, now.falseCitations].join(" | ") + " |");
+  }
+  return lines.join("\n");
+}

@@ -1,25 +1,21 @@
-import { languages } from "../challenge/compare.js";
-import { baseline, capture, score, stats } from "./measure.js";
+import { baseline, capture, score, stats, tables } from "./measure.js";
 
 const current = capture();
 if (process.argv.includes("--json")) {
   console.log("[\n  " + current.map(row => JSON.stringify(row)).join(",\n  ") + "\n]");
 } else {
-  for (const [label, rows] of [["Frozen", baseline], ["Current", current]]) {
-    const groups = score(rows);
-    console.log("\n" + label);
-    console.table([...languages, "all"].map(language => ({
-      language, ...stats(groups.filter(g => language === "all" || g.language === language)),
-    })));
-    console.table([...new Set(groups.map(g => g.change))].map(change => {
-      const sample = stats(groups.filter(g => g.change === change));
-      return { change, contrasts: sample.groups, falseCitations: sample.falseCitations, sameTerms: sample.sameTerms };
-    }));
-  }
+  const frozen = score(baseline);
+  const groups = score(current);
+  console.log(tables(frozen, groups));
+  console.table([frozen, groups].map((sample, index) => {
+    const { both, directOnly, rewriteOnly, neither, complete, directWithheld, rewriteWithheld } = stats(sample);
+    return { run: index ? "Current" : "Frozen", both, directOnly, rewriteOnly, neither,
+      complete, directWithheld, rewriteWithheld };
+  }));
 
   console.log("\nCurrent decisions. Rank counts eligible sections with at least one topic match.");
   const answer = row => row.source ?? row.reason;
-  console.table(score(current).map(({ id, direct, rewrite, contrast, sameTerms }) => ({
+  console.table(groups.map(({ id, direct, rewrite, contrast, sameTerms }) => ({
     id, directRank: direct.rank, direct: answer(direct), rewriteRank: rewrite.rank, rewrite: answer(rewrite),
     contrast: answer(contrast), sameTerms,
   })));

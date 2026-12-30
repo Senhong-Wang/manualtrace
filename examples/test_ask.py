@@ -78,6 +78,8 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
                 ("VX-4 E52", "no-source"),
                 ("VX-7 and VX-4 E17", "multiple-models"),
                 ("VX-7 image export formats and languages", "multiple-topics"),
+                ("Where does VX-4 show E24?", "missing-location"),
+                ("Wie lange zeigt die VX-7 E17 an?", "missing-duration"),
             ]:
                 result = await ask(session, self.catalog, question, choose_model=prompt)
                 self.assertEqual(result, Decision(1, reason))
@@ -87,6 +89,12 @@ class LiveTests(unittest.IsolatedAsyncioTestCase):
             result = await ask(session, self.catalog, "Does TIFF export preserve 12 bits?",
                                choose_model=lambda: "VX-7")
             self.assertEqual(result, Decision(2, "partial-match"))
+
+    async def test_clarifying_the_camera_does_not_turn_a_threshold_into_a_duration(self):
+        async with manual_session() as session:
+            result = await ask(session, self.catalog, "How long does E17 last?",
+                               choose_model=lambda: "VX-7")
+        self.assertEqual(result, Decision(2, "missing-duration"))
 
     def test_one_call_cli_budget_disables_the_prompt(self):
         output = subprocess.run(

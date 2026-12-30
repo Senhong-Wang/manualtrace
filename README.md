@@ -13,7 +13,8 @@ Two fictional inspection cameras share code `E17`. On the VX-4 it means a missin
 1. Open the demo and expand the first and third rows to see both thresholds.
 2. Select **VX-4 · E17** to change the model while keeping the code.
 3. Select **No model**. The tool asks which camera you mean and withholds the passage.
-4. Open **Evaluation → Misses only** to replay two questions the system should have answered.
+4. Compare [why E17 appears](https://senhong-wang.github.io/manualtrace/#lookup/e17-cause) with [how long it stays visible](https://senhong-wang.github.io/manualtrace/#lookup/e17-duration). The 8 ms threshold answers only the first question.
+5. Open **Evaluation → Misses only** to replay two questions the system should have answered.
 
 The browser and a read-only [MCP server](server.js) share one [retrieval engine](docs/lib/retrieve.js). The browser runs locally with no API key. It quotes the selected English section verbatim. An external AI assistant can use that evidence for generation. The demo itself runs no LLM.
 
@@ -43,6 +44,10 @@ Now ask [**Does VX-7 TIFF export preserve 16 bits?**](https://senhong-wang.githu
 On [nine pairs of similar questions](eval/wording/README.md), normalization alone recovered nine answers but introduced three wrong citations. The stricter rule prevented all three. It also missed a valid follow-up about which format *keeps* the original pixel values. Run `node eval/wording/run.js` to compare four policies.
 
 On the [30-question multilingual challenge](eval/challenge/README.md), the current tool cites **8 of 15** expected sections and refuses all 15 unsupported requests. In [6 of the 7 misses](eval/challenge/ranking.md), the correct section already ranked first.
+
+### Can a genuine quote answer the wrong question?
+
+In a [separate 54-prompt experiment](eval/intent/README.md), removing question words made four unsupported questions look identical to supported ones. Checking location and duration against the original question and the selected section blocked all four wrong citations. The same run exposed a recall problem. The correct section ranked first for **17 of 18 rewrites**, yet the tool refused **all 18**. Run `node eval/intent/run.js` to see each decision.
 
 ## Run locally
 

@@ -34,6 +34,16 @@ test("a real stdio client discovers and calls the read-only tool", { timeout: 15
   assert.equal(otherDepth.structuredContent.reason, "partial-match");
   assert.equal(otherDepth.structuredContent.source, null);
   assert.doesNotMatch(JSON.stringify(otherDepth), /pixel values|16-bit|ranked/);
+  for (const [question, reason] of [
+    ["How long does VX-7 show E17?", "missing-duration"],
+    ["Where does VX-7 keep the event log?", "missing-location"],
+  ]) {
+    const reply = await lookup(question);
+    assert.equal(reply.structuredContent.status, "abstained");
+    assert.equal(reply.structuredContent.source, null);
+    assert.equal(reply.structuredContent.reason, reason);
+    assert.doesNotMatch(JSON.stringify(reply), /8 ms|30 days|ranked/);
+  }
   for (const bad of [" ", "x".repeat(301), 17]) {
     assert.ok((await lookup(bad)).isError);
   }

@@ -9,10 +9,13 @@ const defaultQuery = input.value;
 const replays = new Map([
   ["#lookup/tiff-16", "Does VX-7 TIFF export preserve 16 bits?"],
   ["#lookup/tiff-12", "Does VX-7 TIFF export preserve 12 bits?"],
+  ["#lookup/e17-cause", "Why does VX-7 show E17?"],
+  ["#lookup/e17-duration", "How long does VX-7 show E17?"],
 ]);
 const examples = new Map([
   ["VX-7 · E17", defaultQuery],
   ["VX-4 · E17", "What does E17 mean on the VX-4?"],
+  ["E17 duration", replays.get("#lookup/e17-duration")],
   ["No model", "What does E17 mean?"],
   ["Two topics", "Which image export formats and languages does VX-7 support?"],
   ["Unknown code", "What does E99 mean on VX-7?"],
@@ -71,6 +74,10 @@ function showAnswer(result, baseline) {
       source.model + " manual · Rev " + source.revision + " · §" + source.section, icon("up"));
     link.href = "#library/" + source.id;
     answer.append(link);
+  } else if (reason === "missing-duration" || reason === "missing-location") {
+    const report = node("a", "source", icon("book"), "Why question words matter", icon("up"));
+    report.href = "https://github.com/Senhong-Wang/manualtrace/blob/main/eval/intent/README.md";
+    answer.append(report);
   } else if (reason === "missing-model") {
     const models = node("div", "examples");
     const previous = input.value;

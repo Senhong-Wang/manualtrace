@@ -1,4 +1,5 @@
 import { editions, manuals } from "./manuals.js";
+import { missingDetail } from "./details.js";
 
 export const strategies = ["bm25", "scoped", "glossary", "guarded"];
 
@@ -131,6 +132,8 @@ export const explanations = {
   "no-source": "No current section covers that request for this model. Check the code or try a narrower question.",
   "weak-match": "The evidence covers too little of the question. Try asking about a single code or feature.",
   "partial-match": "The closest section leaves part of the question uncovered. Try a more specific lookup.",
+  "missing-location": "I couldn't verify the requested location in the matching section.",
+  "missing-duration": "I couldn't verify the requested duration in the matching section.",
   "ambiguous": "Two sections have similar support. Specify a fault code or a more precise feature.",
   "invalid-query": "Enter a question of 1 to 300 characters.",
 };
@@ -184,15 +187,20 @@ function search(question, strategy, { normalize = true, requireAll = true } = {}
 }
 
 export function retrieve(question, strategy = "guarded") {
-  return search(question, strategy);
+  const result = search(question, strategy);
+  if (strategy !== "guarded" || !result.source) return result;
+  const reason = missingDetail(question, result.source, result.terms);
+  if (!reason) return result;
+  return { ...result, source: null, reason, message: explanations[reason] };
 }
 
-// Offline comparison only. Neither the website nor MCP accepts policy overrides.
+// Replay the four wording policies before the separate detail check.
+// Neither the website nor MCP accepts policy overrides.
 export function compareWording(question) {
   return {
     original: search(question, "guarded", { normalize: false, requireAll: false }),
     normalized: search(question, "guarded", { requireAll: false }),
     full: search(question, "guarded", { normalize: false }),
-    selected: retrieve(question),
+    selected: search(question, "guarded"),
   };
 }

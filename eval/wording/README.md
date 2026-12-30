@@ -16,7 +16,7 @@ The old vocabulary missed *bits*, so the tool refused both questions. Mapping *b
 - **Original** replays the [pre-change retriever](https://github.com/Senhong-Wang/manualtrace/tree/9e9482c1c43f4dc4c7469c46978848b95bfcac62). A section must match at least 65% of topic terms and the whole index must recognize every term.
 - **Normalize** keeps that threshold. It ignores five German question words, leading *请问* and final *吗* or *呢*. It strips a final *s* only from an unknown alphabetic word of at least four letters whose base occurs in the index. Identifiers, numbers and short units such as *ms* are left intact.
 - **Full coverage** keeps the original query vocabulary and requires all topic terms in one section.
-- **Both** combines normalization and full coverage. The [browser and MCP server](../../docs/lib/retrieve.js) use this policy. The other three runs are offline controls.
+- **Both** combines normalization and full coverage. The [browser and MCP server](../../docs/lib/retrieve.js) also check [location and duration](../intent/README.md) after this step. This comparison keeps all four policies at the earlier stage.
 
 All runs share the same documents, BM25 settings, model, edition and code filters, compound-question check and ambiguity rule. A citation must match the exact expected source ID. A wrong citation includes any section returned for an unsupported request. A missed answer is a refusal on an answerable question.
 
