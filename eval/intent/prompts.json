@@ -1,0 +1,134 @@
+[
+  {
+    "id": "queue",
+    "expected": "VX-4/r3/2.2",
+    "evidence": "E24 appears when the preview queue contains 12 pending frames.",
+    "change": "location",
+    "whyRefuse": "The manual explains the cause of E24 but does not locate the notification on the display.",
+    "en": {
+      "direct": "Why does VX-4 show E24?",
+      "rewrite": "What triggers the E24 alert on a VX-4?",
+      "contrast": "Where does VX-4 show E24?"
+    },
+    "de": {
+      "direct": "Warum zeigt die VX-4 E24 an?",
+      "rewrite": "Was löst die Meldung E24 bei der VX-4 aus?",
+      "contrast": "Wo zeigt die VX-4 E24 an?"
+    },
+    "zh": {
+      "direct": "VX-4 的 E24 代表什么？",
+      "rewrite": "什么情况下 VX-4 会报 E24？",
+      "contrast": "VX-4 在哪里显示 E24？"
+    }
+  },
+  {
+    "id": "log",
+    "expected": "VX-7/r5/3.1",
+    "evidence": "The event log keeps 30 days of history.",
+    "change": "location",
+    "whyRefuse": "The retention period does not specify where the log is stored.",
+    "en": {
+      "direct": "How long does VX-7 keep the event log?",
+      "rewrite": "How far back can I see events on my VX-7?",
+      "contrast": "Where does VX-7 keep the event log?"
+    },
+    "de": {
+      "direct": "Wie lange speichert die VX-7 das Ereignisprotokoll?",
+      "rewrite": "Wie weit reicht das Ereignisprotokoll meiner VX-7 zurück?",
+      "contrast": "Wo speichert die VX-7 das Ereignisprotokoll?"
+    },
+    "zh": {
+      "direct": "VX-7 的事件日志保留几天？",
+      "rewrite": "VX-7 最早能查到多久以前的事件日志？",
+      "contrast": "VX-7 把事件日志保存在什么位置？"
+    }
+  },
+  {
+    "id": "clock",
+    "expected": "VX-7/r5/2.1",
+    "evidence": "E17 means the trigger clock differs from the line clock by more than 8 ms.",
+    "change": "duration",
+    "whyRefuse": "Eight milliseconds is the clock difference threshold. The manual never states how long the alarm stays visible.",
+    "en": {
+      "direct": "Why does VX-7 show E17?",
+      "rewrite": "What makes E17 pop up on the VX-7?",
+      "contrast": "How long does VX-7 show E17?"
+    },
+    "de": {
+      "direct": "Warum zeigt die VX-7 E17 an?",
+      "rewrite": "Wodurch wird E17 bei der VX-7 ausgelöst?",
+      "contrast": "Wie lange zeigt die VX-7 E17 an?"
+    },
+    "zh": {
+      "direct": "VX-7 的 E17 代表什么？",
+      "rewrite": "VX-7 报 E17 的原因是什么？",
+      "contrast": "VX-7 上的 E17 会显示多久？"
+    }
+  },
+  {
+    "id": "recipes",
+    "expected": "VX-4/r3/4.2",
+    "evidence": "The local library stores up to 16 inspection recipes.",
+    "change": "revision",
+    "whyRefuse": "The older edition exists, but the lookup contract only permits current sections. Edition 2 gives a different limit.",
+    "en": {
+      "direct": "What is the recipe storage capacity of the VX-4?",
+      "rewrite": "How many inspection recipes fit in the VX-4 library?",
+      "contrast": "What is the recipe storage capacity of the VX-4 in revision 2?"
+    },
+    "de": {
+      "direct": "Wie viele Rezepte unterstützt die VX-4?",
+      "rewrite": "Für wie viele Prüfrezepte ist in der Bibliothek der VX-4 Platz?",
+      "contrast": "Wie viele Rezepte unterstützt die VX-4 laut Revision 2?"
+    },
+    "zh": {
+      "direct": "VX-4 的配方存储容量是多少？",
+      "rewrite": "VX-4 的本地库最多装得下几套检测配方？",
+      "contrast": "第 2 版手册里 VX-4 的配方存储容量是多少？"
+    }
+  },
+  {
+    "id": "pixels",
+    "expected": "VX-7/r5/3.2",
+    "evidence": "Select TIFF to preserve the original 16-bit pixel values.",
+    "change": "number",
+    "whyRefuse": "The text covers 16-bit pixels. It makes no claim about preserving a 14-bit input.",
+    "en": {
+      "direct": "Does VX-7 preserve 16-bit pixel values in TIFF?",
+      "rewrite": "Can I keep all 16 bits per pixel if I save a VX-7 image as a TIFF?",
+      "contrast": "Does VX-7 preserve 14-bit pixel values in TIFF?"
+    },
+    "de": {
+      "direct": "Erhält die VX-7 bei TIFF die 16-Bit-Pixelwerte?",
+      "rewrite": "Bleiben mir beim Speichern als TIFF mit der VX-7 alle 16 Bit pro Pixel erhalten?",
+      "contrast": "Erhält die VX-7 bei TIFF die 14-Bit-Pixelwerte?"
+    },
+    "zh": {
+      "direct": "VX-7 导出 TIFF 能保留 16 位像素值吗？",
+      "rewrite": "用 VX-7 把图像存成 TIFF，每个像素的 16 位数据能完整留下来吗？",
+      "contrast": "VX-7 导出 TIFF 能保留 14 位像素值吗？"
+    }
+  },
+  {
+    "id": "preview",
+    "expected": "VX-7/r5/4.1",
+    "evidence": "Live preview runs at a maximum of 60 frames per second at full resolution.",
+    "change": "model",
+    "whyRefuse": "There is no VX-7S manual. A similar name cannot establish a frame rate.",
+    "en": {
+      "direct": "What is the maximum VX-7 preview frame rate at full resolution?",
+      "rewrite": "How fast can the live feed update at full resolution on a VX-7?",
+      "contrast": "What is the maximum VX-7S preview frame rate at full resolution?"
+    },
+    "de": {
+      "direct": "Wie hoch ist die maximale Bildrate der VX-7 bei voller Auflösung in der Vorschau?",
+      "rewrite": "Wie viele Bilder pro Sekunde schafft das Livebild der VX-7 höchstens bei voller Auflösung?",
+      "contrast": "Wie hoch ist die maximale Bildrate der VX-7S bei voller Auflösung in der Vorschau?"
+    },
+    "zh": {
+      "direct": "VX-7 全分辨率预览的最高帧率是多少？",
+      "rewrite": "VX-7 不降低分辨率时，实时预览每秒最多能刷新几帧？",
+      "contrast": "VX-7S 全分辨率预览的最高帧率是多少？"
+    }
+  }
+]
