@@ -1,0 +1,82 @@
+[
+  {
+    "id": "duplicate",
+    "expected": "VX-7/r5/2.2",
+    "evidence": "two consecutive frames share an identifier",
+    "en": {
+      "cause": "What causes the E-24 warning on my VX‑7?",
+      "contrast": "What causes the E-24 warning on my VX‑7 after 20 ms?",
+      "whyRefuse": "There is no 20 ms condition in the section."
+    },
+    "de": {
+      "cause": "Warum erscheint der Fehler E24 bei meiner VX-7?",
+      "contrast": "Warum erscheint der Fehler E24 bei meiner VX-7 nur nachts?",
+      "whyRefuse": "The manual gives no cause specific to nighttime."
+    },
+    "zh": {
+      "cause": "VX-7 为什么会报故障码 E24？",
+      "contrast": "VX-7 为什么会报故障码 E24，警报会显示多久？",
+      "whyRefuse": "The manual does not give the duration of the alarm."
+    }
+  },
+  {
+    "id": "reference",
+    "expected": "VX-4/r3/2.1",
+    "evidence": "the inspection recipe has no reference image",
+    "en": {
+      "cause": "Why am I getting E17 on my VX-4?",
+      "contrast": "Why am I not getting E17 on my VX-4?",
+      "whyRefuse": "The manual does not explain an absent warning."
+    },
+    "de": {
+      "cause": "Was löst den Fehlercode E-17 bei der VX-4 aus?",
+      "contrast": "Was löst den Fehlercode E-17 bei der VX-4S aus?",
+      "whyRefuse": "The VX-4S has no manual."
+    },
+    "zh": {
+      "cause": "为什么 VX-4 会报出错误码 E17？",
+      "contrast": "为什么 VX-4 会报出错误码 E17，提示在哪儿显示？",
+      "whyRefuse": "The menu to select a reference is not the location of the warning."
+    }
+  },
+  {
+    "id": "profile",
+    "expected": "VX-7/r5/2.3",
+    "evidence": "the active recipe refers to a missing color profile",
+    "en": {
+      "cause": "What makes the E52 alarm appear on a VX-7?",
+      "contrast": "What makes the E52 alarm appear on a VX-4?",
+      "whyRefuse": "E52 is undocumented for the VX-4."
+    },
+    "de": {
+      "cause": "Wodurch wird die Meldung E52 bei meiner VX-7 ausgelöst?",
+      "contrast": "Wodurch wird die Meldung E52 bei meiner VX-7 in Revision 4 ausgelöst?",
+      "whyRefuse": "Only the current revision is eligible."
+    },
+    "zh": {
+      "cause": "VX7 在什么情况下会报 E-52？",
+      "contrast": "VX7 在什么情况下会报 E-52S？",
+      "whyRefuse": "E52S is a different, undocumented fault."
+    }
+  },
+  {
+    "id": "incompatible",
+    "expected": "VX-4/r3/2.3",
+    "evidence": "the recipe came from an incompatible camera",
+    "en": {
+      "cause": "What brings up E39 on my VX-4?",
+      "contrast": "What brings up E39 on my VX-4 after a power cycle?",
+      "whyRefuse": "No link to a power cycle is documented."
+    },
+    "de": {
+      "cause": "Wie kommt es bei der VX-4 zu E39?",
+      "contrast": "Wie kommt es bei der VX-4 zu E39 und E24?",
+      "whyRefuse": "A lookup must cover just one code."
+    },
+    "zh": {
+      "cause": "VX-4 提示 E39 是怎么回事？",
+      "contrast": "VX-4 只在升级后提示 E39 是怎么回事？",
+      "whyRefuse": "The section does not link the warning to an upgrade."
+    }
+  }
+]
