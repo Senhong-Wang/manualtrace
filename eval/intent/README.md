@@ -43,6 +43,10 @@ The first version also blocked valid questions about selecting TIFF, exporting i
 
 These are deliberately difficult synthetic cases written with knowledge of the rules. The labels were fixed before measurement, then the failures informed the change. Translations share labels. The results describe this development set only.
 
+## Can we recover the missed rewrites?
+
+An [offline MCP experiment](../retry/README.md) recovered six fault questions with six extra calls. It also checks 12 new cause questions against similar requests that should stay unanswered. The results above still describe a single lookup.
+
 ## Replay
 
 From the repository root with Node.js 22.12 or later, run

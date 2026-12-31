@@ -49,6 +49,10 @@ On the [30-question multilingual challenge](eval/challenge/README.md), the curre
 
 In a [separate 54-prompt experiment](eval/intent/README.md), removing question words made four unsupported questions look identical to supported ones. Checking location and duration against the original question and the selected section blocked all four wrong citations. The same run exposed a recall problem. The correct section ranked first for **17 of 18 rewrites**, yet the tool refused **all 18**. Run `node eval/intent/run.js` to see each decision.
 
+### Is a second lookup worth it?
+
+“Why am I getting E17 on my VX-4?” and “Why am I **not** getting E17 on my VX-4?” need different evidence. An [offline MCP experiment](eval/retry/README.md) retries only complete questions about the cause of a fault. Nine extra calls recovered nine exact citations on 12 new cause questions. All 12 paired questions without evidence stayed unanswered. The live demo still uses one lookup.
+
 ## Run locally
 
 Use Node.js 22.12 or newer. The test suite starts an MCP client and server over standard input and output, then checks the response and refusal paths.
